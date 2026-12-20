@@ -27,7 +27,7 @@
 ## 快速开始
 
 ```sh
-mcpp new sdlinfo --template mcpplibs.mwrap.sdl3@3.4.18.1
+mcpp new sdlinfo --template mcpplibs.mwrap.sdl3@3.4.18.2
 cd sdlinfo
 mcpp run
 ```
@@ -35,11 +35,11 @@ mcpp run
 默认模板（`info`）打印 SDL 在这台机器上看到的一切：版本、CPU 特性、视频/渲染/
 音频/GPU 驱动、显示器、一个 GPU 设备及其着色器格式。它不需要窗口或桌面；没有显示器时
 通过 SDL 的 offscreen 驱动报告。`window` 模板是基于 SDL 应用回调的画板，需要桌面环境：
-`mcpp new pad --template mcpplibs.mwrap.sdl3@3.4.18.1:window`。
+`mcpp new pad --template mcpplibs.mwrap.sdl3@3.4.18.2:window`。
 
 ```toml
 [dependencies]
-mcpplibs.mwrap.sdl3 = "3.4.18.1"
+mcpplibs.mwrap.sdl3 = "3.4.18.2"
 ```
 
 ```cpp
@@ -79,6 +79,16 @@ SDL 2 的旧名字仍是宏，位于 `<mwrap/sdl3/macros.hpp>`，在 import 之�
 `SDL_RunApp`、`SDL_EnterAppMainCallbacks` 和回调类型，而不导出对 `main` 的重定义。
 需要 SDL 入口点的程序在定义 `main` 或 `SDL_App*` 回调的那一个文件里自行包含
 `<SDL3/SDL_main.h>`，与 import 并用（`window` 模板就是这样做的）。
+
+## 构建开关
+
+SDL 的构建开关是本包的 feature，转发给 `compat.sdl3` 的同名 feature，默认都关闭：
+`no-render`（不含 SDL 的 2D 渲染器）、`no-hidapi`（不含 HIDAPI 手柄驱动；平台自身的输入仍在）、
+`no-render-accelerated`（渲染器只用软件后端）。模块不变；开关去掉的部分按 SDL 没有它时的方式应答。
+
+```toml
+mcpplibs.mwrap.sdl3 = { version = "3.4.18.2", features = ["no-hidapi"] }
+```
 
 ## 平台
 
