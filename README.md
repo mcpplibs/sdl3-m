@@ -29,7 +29,7 @@ automated test suite passes on every CI run, compiled against the module.
 ## Getting started
 
 ```sh
-mcpp new sdlinfo --template mcpplibs.mwrap.sdl3@3.4.18.1
+mcpp new sdlinfo --template mcpplibs.mwrap.sdl3@3.4.18.2
 cd sdlinfo
 mcpp run
 ```
@@ -39,11 +39,11 @@ version, CPU features, video, render, audio and GPU drivers, the displays, a
 GPU device and its shader formats. It needs no window or desktop; without a
 display it reports through SDL's offscreen driver. The `window` template is a
 sketch pad on SDL's app callbacks and needs a desktop:
-`mcpp new pad --template mcpplibs.mwrap.sdl3@3.4.18.1:window`.
+`mcpp new pad --template mcpplibs.mwrap.sdl3@3.4.18.2:window`.
 
 ```toml
 [dependencies]
-mcpplibs.mwrap.sdl3 = "3.4.18.1"
+mcpplibs.mwrap.sdl3 = "3.4.18.2"
 ```
 
 ```cpp
@@ -87,6 +87,17 @@ The module includes `<SDL3/SDL_main.h>` with `SDL_MAIN_HANDLED`, so it exports
 callback types, not the `main` redefinition. A program that wants SDL's entry
 point includes `<SDL3/SDL_main.h>` itself, in the one file that defines `main`
 or the `SDL_App*` callbacks, beside the import (the `window` template does).
+
+## Build switches
+
+SDL's build switches are this package's features, forwarded to `compat.sdl3`'s, each off by default:
+`no-render` (without SDL's 2D renderer), `no-hidapi` (without the HIDAPI game-controller drivers; the platform's
+own input stays), `no-render-accelerated` (the renderer's software back end alone). The modules are the same;
+what a switch leaves out answers as SDL does without it.
+
+```toml
+mcpplibs.mwrap.sdl3 = { version = "3.4.18.2", features = ["no-hidapi"] }
+```
 
 ## Platforms
 
