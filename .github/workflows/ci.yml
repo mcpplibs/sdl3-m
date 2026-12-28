@@ -89,3 +89,34 @@ jobs:
 
       - name: SDL's testautomation (26 suites) compiled against the module, with and without SIMD
         run: python3 tools/run_conformance.py
+
+  wayland:
+    name: generated/wayland is what the scanner writes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      XLINGS_NON_INTERACTIVE: 1
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Xlings
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/openxlings/xlings/refs/heads/main/tools/other/quick_install.sh | bash
+          echo "$HOME/.xlings/subos/current/bin" >> "$GITHUB_PATH"
+
+      - name: Install the scanner (the version tools/gen_wayland.py names), outside the project
+        working-directory: ${{ runner.temp }}
+        run: |
+          for attempt in 1 2 3; do
+            xlings update > /dev/null 2>&1 || true
+            if xlings install -y xim:wayland@1.23.1; then break; fi
+            [ "$attempt" = 3 ] && exit 1
+            sleep 30
+          done
+
+      - name: Generate and compare
+        run: python3 tools/gen_wayland.py --check --scanner "$HOME/.xlings/data/xpkgs/xim-x-wayland/1.23.1/bin/wayland-scanner"

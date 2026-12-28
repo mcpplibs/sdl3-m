@@ -1,3 +1,5 @@
 # Preserve upstream document bytes, patches and original whitespace on every platform.
 upstream/** -text -whitespace
 patches/** -text -whitespace
+# As the generator writes them (tools/gen_wayland.py --check compares bytes).
+generated/** -text -whitespace linguist-generated

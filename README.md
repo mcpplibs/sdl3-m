@@ -29,7 +29,7 @@ automated test suite passes on every CI run, compiled against the module.
 ## Getting started
 
 ```sh
-mcpp new sdlinfo --template mcpplibs.mwrap.sdl3@3.4.18.2
+mcpp new sdlinfo --template mcpplibs.mwrap.sdl3@3.4.18.3
 cd sdlinfo
 mcpp run
 ```
@@ -39,11 +39,11 @@ version, CPU features, video, render, audio and GPU drivers, the displays, a
 GPU device and its shader formats. It needs no window or desktop; without a
 display it reports through SDL's offscreen driver. The `window` template is a
 sketch pad on SDL's app callbacks and needs a desktop:
-`mcpp new pad --template mcpplibs.mwrap.sdl3@3.4.18.2:window`.
+`mcpp new pad --template mcpplibs.mwrap.sdl3@3.4.18.3:window`.
 
 ```toml
 [dependencies]
-mcpplibs.mwrap.sdl3 = "3.4.18.2"
+mcpplibs.mwrap.sdl3 = "3.4.18.3"
 ```
 
 ```cpp
@@ -96,7 +96,7 @@ own input stays), `no-render-accelerated` (the renderer's software back end alon
 what a switch leaves out answers as SDL does without it.
 
 ```toml
-mcpplibs.mwrap.sdl3 = { version = "3.4.18.2", features = ["no-hidapi"] }
+mcpplibs.mwrap.sdl3 = { version = "3.4.18.3", features = ["no-hidapi"] }
 ```
 
 ## Platforms
@@ -123,6 +123,9 @@ Linux (GCC 16, LLVM 23), macOS and Windows CI build the modules and run:
 - SDL's `testautomation` (26 suites, 377 tests), its C compiled as C++
   against the module and run as upstream's CTest runs it, with and without
   SIMD ([tools/run_conformance.py](tools/run_conformance.py)).
+
+[generated/wayland/](generated/wayland) holds the Wayland protocols of SDL's driver as C, for `compat.sdl3-wayland`; a job
+checks that they are what [tools/gen_wayland.py](tools/gen_wayland.py) writes.
 
 A separate job scaffolds both templates as an installed package, and runs the
 default one.
