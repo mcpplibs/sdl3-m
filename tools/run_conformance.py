@@ -23,8 +23,8 @@ module is written:
     this target's definitions and no declaration at all.
   - patches/testautomation-cxx.patch makes upstream's C valid C++ (casts from
     void *, enums from integers; the patch lists each kind).
-  - `#include "../src/joystick/usb_ids.h"` becomes "joystick/usb_ids.h"
-    (compat.sdl3's source directory is on the include path).
+  - `#include "../src/joystick/usb_ids.h"` becomes "joystick/usb_ids.h", a
+    copy beside the suites (compat.sdl3 shows its public headers alone).
     <SDL3/SDL_intrin.h> and SDL's "SDL_build_config.h" stay #includes: the
     module does not wrap them (tools/inventory.py, NOT_WRAPPED).
 
@@ -250,6 +250,8 @@ def main():
     for f in (upstream / 'src/test').iterdir():
         if f.suffix in ('.c', '.h'):
             write(src / 'sdltest' / f.name, f.read_text(encoding='utf-8'))
+
+    write(src / 'joystick/usb_ids.h', (upstream / 'src/joystick/usb_ids.h').read_text(encoding='utf-8'))
 
     binary = build(project, args.mcpp, args.toolchain, args.profile)
     rundir = root / 'target/conformance/run'
