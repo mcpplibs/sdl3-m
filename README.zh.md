@@ -27,7 +27,7 @@
 ## 快速开始
 
 ```sh
-mcpp new sdlinfo --template mcpplibs.mwrap.sdl3@3.4.18.2
+mcpp new sdlinfo --template mcpplibs.mwrap.sdl3@3.4.18.3
 cd sdlinfo
 mcpp run
 ```
@@ -35,11 +35,11 @@ mcpp run
 默认模板（`info`）打印 SDL 在这台机器上看到的一切：版本、CPU 特性、视频/渲染/
 音频/GPU 驱动、显示器、一个 GPU 设备及其着色器格式。它不需要窗口或桌面；没有显示器时
 通过 SDL 的 offscreen 驱动报告。`window` 模板是基于 SDL 应用回调的画板，需要桌面环境：
-`mcpp new pad --template mcpplibs.mwrap.sdl3@3.4.18.2:window`。
+`mcpp new pad --template mcpplibs.mwrap.sdl3@3.4.18.3:window`。
 
 ```toml
 [dependencies]
-mcpplibs.mwrap.sdl3 = "3.4.18.2"
+mcpplibs.mwrap.sdl3 = "3.4.18.3"
 ```
 
 ```cpp
@@ -87,7 +87,7 @@ SDL 的构建开关是本包的 feature，转发给 `compat.sdl3` 的同名 feat
 `no-render-accelerated`（渲染器只用软件后端）。模块不变；开关去掉的部分按 SDL 没有它时的方式应答。
 
 ```toml
-mcpplibs.mwrap.sdl3 = { version = "3.4.18.2", features = ["no-hidapi"] }
+mcpplibs.mwrap.sdl3 = { version = "3.4.18.3", features = ["no-hidapi"] }
 ```
 
 ## 平台
@@ -111,6 +111,9 @@ Linux（GCC 16、LLVM 23）、macOS 和 Windows 的 CI 构建模块并运行：
 - SDL 的 `testautomation`（26 个套件、377 个测试）：其 C 代码作为 C++ 针对模块编译，
   按上游 CTest 的方式运行，分别启用和禁用 SIMD
   （[tools/run_conformance.py](tools/run_conformance.py)）。
+
+[generated/wayland/](generated/wayland) 是 SDL 的 Wayland 驱动所用协议的 C 代码，供 `compat.sdl3-wayland` 使用；
+有一个任务核对它们与 [tools/gen_wayland.py](tools/gen_wayland.py) 生成的一致。
 
 另有一个任务把两个模板当作已安装的包生成并构建，并运行默认模板。
 
